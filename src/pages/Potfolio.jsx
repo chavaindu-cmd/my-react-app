@@ -1,4 +1,4 @@
-import ProjectCard from "../Components/Project.jsx";
+import ProjectCard from "../Components/popup.jsx";
 import { useState } from "react";
 function Portfolio(){
   const [showProjects, setShowProjects] = useState(false);
@@ -17,6 +17,7 @@ function Portfolio(){
         role="Group project"
         challenges="Creating responsive navigation."
         github="https://github.com/"
+        onClose={() => setShowProjects(false)}
       />
       
      )}
