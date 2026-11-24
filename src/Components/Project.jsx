@@ -1,6 +1,8 @@
 function ProjectCard(props) {
   return (
-    <div className="project-card">
+    <div className="project-card"
+        onClick={props.onClick}
+    >
 
       <h2>{props.name}</h2>
 
