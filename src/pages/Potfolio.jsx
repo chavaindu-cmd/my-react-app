@@ -7,6 +7,7 @@ function Portfolio() {
 
   const [showProjects, setShowProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [search, setSearch] = useState("");
 
   const projects = [
     {
@@ -43,6 +44,18 @@ function Portfolio() {
     }
   ];
 
+   const filteredProjects = projects.filter((project) => {
+
+    const searchText = search.toLowerCase();
+
+    return (
+      project.name.toLowerCase().includes(searchText) ||
+      project.tech.toLowerCase().split(", ").some((language) =>
+        language.includes(searchText)
+      )
+    );
+  });
+
   return (
     <div className="portfolio">
 
@@ -51,22 +64,38 @@ function Portfolio() {
       <button onClick={() => {
         setShowProjects(!showProjects);
         setSelectedProject(null);
-      }}>
+        setSearch("");
+       }}>
         {showProjects ? "Hide Projects" : "Preview Projects"}
       </button>
 
-      {showProjects && (
-        <div className="projects-container">
+     {showProjects && (
+        <div>
 
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={index}
-              name={project.name}
-              screenshot={project.screenshot}
-              description={project.description}
-              onClick={() => setSelectedProject(project)}
-            />
-          ))}
+          <input
+            type="text"
+            placeholder="Search projects or languages..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <div className="projects-container">
+
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={index}
+                name={project.name}
+                screenshot={project.screenshot}
+                description={project.description}
+                onClick={() => setSelectedProject(project)}
+              />
+            ))}
+
+          </div>
+
+          {filteredProjects.length === 0 && (
+            <p>No projects found!</p>
+          )}
 
         </div>
       )}
